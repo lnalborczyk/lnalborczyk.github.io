@@ -33,7 +33,7 @@ editor_options:
 
 ### Mental production of speech (inner speech)
 
-I am a CNRS research scientist in cognitive neuroscience, investigating the phenomenology, diversity, development, and neural mechanisms of inner speech and mental imagery. My research integrates psychophysics, electrophysiology, neuroimaging, and computational modelling to understand how internal experiences emerge from neural representations and sensorimotor processes.
+I am a CNRS research scientist investigating the cognitive and neural mechanisms of inner speech and mental imagery, with a particular focus on their phenomenology, diversity, and development. My research combines psychophysics, electrophysiology, neuroimaging, and computational modelling to understand how neural and sensorimotor processes give rise to internally generated representations and subjective experiences.
 
 <!--
 
