@@ -1117,10 +1117,10 @@ Ladislas Nalborczyk<br>
 </section>
 <section id="power-is-a-probability-under-an-assumed-model" class="slide level2">
 <h2>Power is a probability under an assumed model</h2>
-<p>In null-hypothesis significance testing (NHST), <strong>statistical power</strong> is the probability of rejecting the null hypothesis <span class="math inline">\(\mathcal{H}_{0}\)</span> when a specified alternative data-generating model <span class="math inline">\(\mathcal{M}\)</span> is true.</p>
+<p>In null-hypothesis significance testing (NHST), <strong>statistical power</strong> is the probability of rejecting the null hypothesis <span class="math inline">\(\mathcal{H}_{0}\)</span> when a specified alternative data-generating model/hypothesis <span class="math inline">\(\mathcal{H}_{1}\)</span> is true.</p>
 <p><span class="math display">\[
 \operatorname{Power}(n, \theta)
-= \Pr\!\left(\text{reject } \mathcal{H}_{0} \mid n, \theta, \mathcal{M}\right).
+= \Pr\!\left(\text{reject } \mathcal{H}_{0} \mid n, \theta, \mathcal{H}_{1} \right).
 \]</span></p>
 <div class="fragment">
 <div class="columns metric-row">
@@ -1275,9 +1275,6 @@ Ladislas Nalborczyk<br>
 <pre><code>[1] 0.003012015</code></pre>
 </div>
 </div>
-<div class="takeaway">
-<p>One simulated <span class="math inline">\(p\)</span>-value is one possible outcome, not an estimate of power.</p>
-</div>
 </div>
 </section>
 <section id="step-2-repeat-the-experiment" class="slide level2">
@@ -1302,7 +1299,7 @@ Ladislas Nalborczyk<br>
 </section>
 <section id="sanity-check-compare-with-analytical-power" class="slide level2">
 <h2>Sanity check · Compare with analytical power</h2>
-<p>This simple design also has an analytical benchmark. A simulation implementation should reproduce it to within <strong>Monte Carlo error</strong>.</p>
+<p>This simple design also has an analytical benchmark. A simulation implementation should reproduce it within <strong>Monte Carlo error</strong>.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href></a>analytical_power <span class="ot">&lt;-</span> <span class="fu">power.t.test</span>(</span>
 <span id="cb6-2"><a href></a>  <span class="at">n =</span> <span class="dv">36</span>, <span class="at">delta =</span> <span class="fl">0.5</span>, <span class="at">sd =</span> <span class="dv">1</span>, <span class="at">sig.level =</span> <span class="fl">0.05</span>,</span>
@@ -1541,7 +1538,7 @@ y_i &amp;\sim \mathcal N(\mu_i,\sigma^2), \\
 <span id="cb9-2"><a href></a>    </span>
 <span id="cb9-3"><a href></a>    <span class="fu">stopifnot</span>(n <span class="sc">%%</span> <span class="dv">4</span> <span class="sc">==</span> <span class="dv">0</span>)</span>
 <span id="cb9-4"><a href></a>    design <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">x1 =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">x2 =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>) )</span>
-<span id="cb9-5"><a href></a>    design <span class="ot">&lt;-</span> design[<span class="fu">rep</span>(<span class="fu">seq_len</span>(<span class="fu">nrow</span>(design)), <span class="at">each =</span> n <span class="sc">/</span> <span class="dv">4</span>), ]</span>
+<span id="cb9-5"><a href></a>    design <span class="ot">&lt;-</span> design[<span class="fu">rep</span>(<span class="fu">seq_len</span>(<span class="fu">nrow</span>(design) ), <span class="at">each =</span> n <span class="sc">/</span> <span class="dv">4</span>), ]</span>
 <span id="cb9-6"><a href></a>    mu <span class="ot">&lt;-</span> <span class="dv">10</span> <span class="sc">+</span> <span class="fl">0.3</span> <span class="sc">*</span> design<span class="sc">$</span>x1 <span class="sc">-</span> <span class="fl">0.5</span> <span class="sc">*</span> design<span class="sc">$</span>x2 <span class="sc">+</span></span>
 <span id="cb9-7"><a href></a>    beta12 <span class="sc">*</span> design<span class="sc">$</span>x1 <span class="sc">*</span> design<span class="sc">$</span>x2</span>
 <span id="cb9-8"><a href></a>    design<span class="sc">$</span>y <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n, <span class="at">mean =</span> mu, <span class="at">sd =</span> sigma)</span>
@@ -1552,48 +1549,54 @@ y_i &amp;\sim \mathcal N(\mu_i,\sigma^2), \\
 </div>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href></a>example_data <span class="ot">&lt;-</span> <span class="fu">simulate_factorial</span>(<span class="at">n =</span> <span class="dv">80</span>, <span class="at">beta12 =</span> <span class="fl">1.1</span>)</span>
-<span id="cb10-2"><a href></a><span class="fu">head</span>(example_data, <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb10-2"><a href></a><span class="fu">head</span>(<span class="at">x =</span> example_data, <span class="at">n =</span> <span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    x1 x2         y
+1    0  0  9.038508
+1.1  0  0 10.750383
+1.2  0  0 10.512333
+1.3  0  0 10.715259
+1.4  0  0  9.335344</code></pre>
+</div>
 </div>
 <p>Here, <span class="math inline">\(n=80\)</span> means <strong>20 observations per cell</strong>.</p>
 </section>
-<section id="posterior-inference-without-a-costly-mcmc-loop" class="slide level2">
-<h2>Posterior inference, without a costly MCMC loop</h2>
-<p>For a transparent teaching example, assume <span class="math inline">\(\sigma=1\)</span> is <strong>known</strong> and use independent normal priors on the regression coefficients. With a normal likelihood, the posterior is available analytically.</p>
+<section id="posterior-inference-without-costly-mcmcs" class="slide level2">
+<h2>Posterior inference (without costly MCMCs)</h2>
+<p>We assume <span class="math inline">\(\sigma=1\)</span> is <strong>known</strong> and use independent normal priors on the regression coefficients. With a normal likelihood, the posterior is available analytically.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href></a>posterior_ci <span class="ot">&lt;-</span> <span class="cf">function</span> (dat, <span class="at">sigma =</span> <span class="dv">1</span>) {</span>
-<span id="cb11-2"><a href></a>    </span>
-<span id="cb11-3"><a href></a>    X <span class="ot">&lt;-</span> <span class="fu">model.matrix</span>(<span class="sc">~</span> x1 <span class="sc">*</span> x2, <span class="at">data =</span> dat)</span>
-<span id="cb11-4"><a href></a>    prior_mean <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>)</span>
-<span id="cb11-5"><a href></a>    prior_prec <span class="ot">&lt;-</span> <span class="fu">diag</span>(<span class="dv">1</span> <span class="sc">/</span> <span class="fu">c</span>(<span class="dv">25</span>, <span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">4</span>)<span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb11-6"><a href></a>    post_cov <span class="ot">&lt;-</span> <span class="fu">solve</span>(<span class="fu">crossprod</span>(X) <span class="sc">/</span> sigma<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> prior_prec)</span>
-<span id="cb11-7"><a href></a>    post_mean <span class="ot">&lt;-</span> post_cov <span class="sc">%*%</span> (</span>
-<span id="cb11-8"><a href></a>        <span class="fu">crossprod</span>(X, dat<span class="sc">$</span>y) <span class="sc">/</span> sigma<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> prior_prec <span class="sc">%*%</span> prior_mean</span>
-<span id="cb11-9"><a href></a>        )</span>
-<span id="cb11-10"><a href></a>    k <span class="ot">&lt;-</span> <span class="fu">which</span>(<span class="fu">colnames</span>(X) <span class="sc">==</span> <span class="st">&quot;x1:x2&quot;</span>)</span>
-<span id="cb11-11"><a href></a>    <span class="fu">c</span>(<span class="at">lower =</span> <span class="fu">as.numeric</span>(post_mean[k] <span class="sc">-</span> <span class="fl">1.96</span> <span class="sc">*</span> <span class="fu">sqrt</span>(post_cov[k, k]) ),</span>
-<span id="cb11-12"><a href></a>    <span class="at">upper =</span> <span class="fu">as.numeric</span>(post_mean[k] <span class="sc">+</span> <span class="fl">1.96</span> <span class="sc">*</span> <span class="fu">sqrt</span>(post_cov[k, k]) ) )</span>
-<span id="cb11-13"><a href></a>    </span>
-<span id="cb11-14"><a href></a>    }</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href></a>posterior_ci <span class="ot">&lt;-</span> <span class="cf">function</span> (dat, <span class="at">sigma =</span> <span class="dv">1</span>) {</span>
+<span id="cb12-2"><a href></a>    </span>
+<span id="cb12-3"><a href></a>    X <span class="ot">&lt;-</span> <span class="fu">model.matrix</span>(<span class="sc">~</span> x1 <span class="sc">*</span> x2, <span class="at">data =</span> dat)</span>
+<span id="cb12-4"><a href></a>    prior_mean <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>)</span>
+<span id="cb12-5"><a href></a>    prior_prec <span class="ot">&lt;-</span> <span class="fu">diag</span>(<span class="dv">1</span> <span class="sc">/</span> <span class="fu">c</span>(<span class="dv">25</span>, <span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">4</span>)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb12-6"><a href></a>    post_cov <span class="ot">&lt;-</span> <span class="fu">solve</span>(<span class="fu">crossprod</span>(X) <span class="sc">/</span> sigma<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> prior_prec)</span>
+<span id="cb12-7"><a href></a>    post_mean <span class="ot">&lt;-</span> post_cov <span class="sc">%*%</span> (<span class="fu">crossprod</span>(X, dat<span class="sc">$</span>y) <span class="sc">/</span> sigma<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> prior_prec <span class="sc">%*%</span> prior_mean)</span>
+<span id="cb12-8"><a href></a>    k <span class="ot">&lt;-</span> <span class="fu">which</span>(<span class="fu">colnames</span>(X) <span class="sc">==</span> <span class="st">&quot;x1:x2&quot;</span>)</span>
+<span id="cb12-9"><a href></a>    <span class="fu">c</span>(<span class="at">lower =</span> <span class="fu">as.numeric</span>(post_mean[k] <span class="sc">-</span> <span class="fl">1.96</span> <span class="sc">*</span> <span class="fu">sqrt</span>(post_cov[k, k]) ),</span>
+<span id="cb12-10"><a href></a>    <span class="at">upper =</span> <span class="fu">as.numeric</span>(post_mean[k] <span class="sc">+</span> <span class="fl">1.96</span> <span class="sc">*</span> <span class="fu">sqrt</span>(post_cov[k, k]) ) )</span>
+<span id="cb12-11"><a href></a>    </span>
+<span id="cb12-12"><a href></a>    }</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><span class="small-note">Priors: intercept <span class="math inline">\(\mathcal N(10,25^2)\)</span>; slopes <span class="math inline">\(\mathcal N(0,4^2)\)</span>. The Gaussian 95% equal-tailed credible interval coincides with the 95% highest-density interval. For unknown <span class="math inline">\(\sigma\)</span> or hierarchical designs, fit the full Bayesian model instead.</span></p>
+<p><span class="small-note">Priors: intercept <span class="math inline">\(\mathcal N(10,25^2)\)</span>; slopes <span class="math inline">\(\mathcal N(0,4^2)\)</span>. For unknown <span class="math inline">\(\sigma\)</span> or hierarchical designs, fit the full Bayesian model instead (for instance using <code>brms</code>).</span></p>
 </section>
 <section id="classify-each-posterior-interval" class="slide level2">
 <h2>Classify each posterior interval</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href></a>classify_rope <span class="ot">&lt;-</span> <span class="cf">function</span> (lower, upper, <span class="at">rope =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">0.1</span>, <span class="fl">0.1</span>) ) {</span>
-<span id="cb12-2"><a href></a>    </span>
-<span id="cb12-3"><a href></a>    <span class="fu">ifelse</span>(</span>
-<span id="cb12-4"><a href></a>        lower <span class="sc">&gt;=</span> rope[<span class="dv">1</span>] <span class="sc">&amp;</span> upper <span class="sc">&lt;=</span> rope[<span class="dv">2</span>], <span class="st">&quot;Inside ROPE&quot;</span>,</span>
-<span id="cb12-5"><a href></a>        <span class="fu">ifelse</span>(lower <span class="sc">&gt;</span> rope[<span class="dv">2</span>] <span class="sc">|</span> upper <span class="sc">&lt;</span> rope[<span class="dv">1</span>], <span class="st">&quot;Outside ROPE&quot;</span>, <span class="st">&quot;Inconclusive&quot;</span>)</span>
-<span id="cb12-6"><a href></a>        )</span>
-<span id="cb12-7"><a href></a>    </span>
-<span id="cb12-8"><a href></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href></a>classify_rope <span class="ot">&lt;-</span> <span class="cf">function</span> (lower, upper, <span class="at">rope =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">0.1</span>, <span class="fl">0.1</span>) ) {</span>
+<span id="cb13-2"><a href></a>    </span>
+<span id="cb13-3"><a href></a>    <span class="fu">ifelse</span>(</span>
+<span id="cb13-4"><a href></a>        lower <span class="sc">&gt;=</span> rope[<span class="dv">1</span>] <span class="sc">&amp;</span> upper <span class="sc">&lt;=</span> rope[<span class="dv">2</span>], <span class="st">&quot;Inside ROPE&quot;</span>,</span>
+<span id="cb13-5"><a href></a>        <span class="fu">ifelse</span>(lower <span class="sc">&gt;</span> rope[<span class="dv">2</span>] <span class="sc">|</span> upper <span class="sc">&lt;</span> rope[<span class="dv">1</span>], <span class="st">&quot;Outside ROPE&quot;</span>, <span class="st">&quot;Inconclusive&quot;</span>)</span>
+<span id="cb13-6"><a href></a>        )</span>
+<span id="cb13-7"><a href></a>    </span>
+<span id="cb13-8"><a href></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href></a><span class="fu">c</span>(</span>
-<span id="cb13-2"><a href></a>    <span class="at">illustrative_interval =</span> <span class="fu">posterior_ci</span>(example_data),</span>
-<span id="cb13-3"><a href></a>    <span class="at">decision =</span> <span class="fu">classify_rope</span>(<span class="fu">posterior_ci</span>(example_data)[<span class="dv">1</span>], <span class="fu">posterior_ci</span>(example_data)[<span class="dv">2</span>])</span>
-<span id="cb13-4"><a href></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href></a><span class="fu">c</span>(</span>
+<span id="cb14-2"><a href></a>    <span class="at">illustrative_interval =</span> <span class="fu">posterior_ci</span>(example_data),</span>
+<span id="cb14-3"><a href></a>    <span class="at">decision =</span> <span class="fu">classify_rope</span>(<span class="fu">posterior_ci</span>(example_data)[<span class="dv">1</span>], <span class="fu">posterior_ci</span>(example_data)[<span class="dv">2</span>])</span>
+<span id="cb14-4"><a href></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>illustrative_interval.lower illustrative_interval.upper 
         &quot;0.153932543957369&quot;          &quot;1.89080206564828&quot; 
@@ -1606,16 +1609,16 @@ y_i &amp;\sim \mathcal N(\mu_i,\sigma^2), \\
 <section id="repeat-for-alternative-true-effects-and-sample-sizes" class="slide level2">
 <h2>Repeat for alternative true effects and sample sizes</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href></a>reps <span class="ot">&lt;-</span> <span class="fl">1e3</span> <span class="co"># 1,000 repetitions per cell</span></span>
-<span id="cb15-2"><a href></a></span>
-<span id="cb15-3"><a href></a>rope_results <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.15</span>, <span class="fl">1.1</span>), <span class="cf">function</span> (b) {</span>
-<span id="cb15-4"><a href></a>    <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">seq</span>(<span class="dv">20</span>, <span class="dv">200</span>, <span class="at">by =</span> <span class="dv">20</span>), <span class="cf">function</span> (n) {</span>
-<span id="cb15-5"><a href></a>        intervals <span class="ot">&lt;-</span> <span class="fu">replicate</span>(reps, <span class="fu">posterior_ci</span>(<span class="fu">simulate_factorial</span>(n, b) ) )</span>
-<span id="cb15-6"><a href></a>        <span class="fu">data.frame</span>(<span class="at">n =</span> n, <span class="at">true_beta12 =</span> b, <span class="at">lower =</span> intervals[<span class="dv">1</span>, ], <span class="at">upper =</span> intervals[<span class="dv">2</span>, ])</span>
-<span id="cb15-7"><a href></a>        }))</span>
-<span id="cb15-8"><a href></a>    }))</span>
-<span id="cb15-9"><a href></a></span>
-<span id="cb15-10"><a href></a>rope_results<span class="sc">$</span>decision <span class="ot">&lt;-</span> <span class="fu">classify_rope</span>(rope_results<span class="sc">$</span>lower, rope_results<span class="sc">$</span>upper)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href></a>reps <span class="ot">&lt;-</span> <span class="fl">1e3</span> <span class="co"># 1,000 repetitions per cell</span></span>
+<span id="cb16-2"><a href></a></span>
+<span id="cb16-3"><a href></a>rope_results <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.15</span>, <span class="fl">1.1</span>), <span class="cf">function</span> (b) {</span>
+<span id="cb16-4"><a href></a>    <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">seq</span>(<span class="dv">20</span>, <span class="dv">200</span>, <span class="at">by =</span> <span class="dv">20</span>), <span class="cf">function</span> (n) {</span>
+<span id="cb16-5"><a href></a>        intervals <span class="ot">&lt;-</span> <span class="fu">replicate</span>(reps, <span class="fu">posterior_ci</span>(<span class="fu">simulate_factorial</span>(n, b) ) )</span>
+<span id="cb16-6"><a href></a>        <span class="fu">data.frame</span>(<span class="at">n =</span> n, <span class="at">true_beta12 =</span> b, <span class="at">lower =</span> intervals[<span class="dv">1</span>, ], <span class="at">upper =</span> intervals[<span class="dv">2</span>, ])</span>
+<span id="cb16-7"><a href></a>        }))</span>
+<span id="cb16-8"><a href></a>    }))</span>
+<span id="cb16-9"><a href></a></span>
+<span id="cb16-10"><a href></a>rope_results<span class="sc">$</span>decision <span class="ot">&lt;-</span> <span class="fu">classify_rope</span>(rope_results<span class="sc">$</span>lower, rope_results<span class="sc">$</span>upper)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="takeaway">
 <p>The code above simulates <strong>three distinct underlying effects</strong>. Each may produce different probabilities of equivalence, non-equivalence, and an inconclusive result.</p>
@@ -1696,7 +1699,7 @@ display:block!important;
 <li><strong>Analysis:</strong> exact estimator/model intended for the real data.</li>
 <li><strong>Criterion:</strong> explicit formula for declaring a successful study.</li>
 <li><strong>Grid:</strong> sample sizes and plausible parameter settings explored.</li>
-<li><strong>Simulation quality:</strong> repetitions, Monte Carlo error, seed, code and diagnostics.</li>
+<li><strong>Simulation quality:</strong> repetitions, Monte Carlo error, seed, code, and diagnostics.</li>
 </ol>
 </div>
 <div class="takeaway">
